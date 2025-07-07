@@ -20,11 +20,11 @@
         <version.maven-compiler-plugin>3.8.1</version.maven-compiler-plugin>
         <version.maven-surefire-plugin>2.12.4</version.maven-surefire-plugin>
         <version.maven-failsafe-plugin>2.12.4</version.maven-failsafe-plugin>
-        <version.jacoco>0.8.5</version.jacoco>
+        <version.jacoco>0.8.12</version.jacoco>
         <version.commons-collections4>4.4</version.commons-collections4>
 
         <!-- versions copied from parent poms -->
-        <version.cxf>3.2.7.fuse-sb2-760024-redhat-00001</version.cxf>
+        <version.cxf>4.1.1.rhbac-redhat-00021</version.cxf>
         <version.spring-boot>3.4.5</version.spring-boot>
     </properties>
 
@@ -50,11 +50,26 @@
 	            <type>pom</type>
 	            <scope>import</scope>
 	        </dependency>
+			<dependency>
+			    <groupId>org.apache.cxf.xjc-utils</groupId>
+			    <artifactId>cxf-xjc-runtime</artifactId>
+			    <version>4.1.0</version>
+			</dependency>
             <dependency>
                 <groupId>org.apache.commons</groupId>
                 <artifactId>commons-collections4</artifactId>
                 <version>${version.commons-collections4}</version>
             </dependency>
+			<dependency>
+				<groupId>com.sun.xml.bind</groupId>
+				<artifactId>jaxb-core</artifactId>
+                <version>2.3.0.1</version>
+			</dependency>
+			<dependency>
+				<groupId>com.sun.xml.bind</groupId>
+				<artifactId>jaxb-impl</artifactId>
+                <version>2.3.2</version>
+			</dependency>
 			<dependency>
 			    <groupId>org.apache.camel</groupId>
 			    <artifactId>camel-test-spring-junit5</artifactId>

@@ -1,11 +1,9 @@
 package com.redhat.consulting.fusequickstarts.springboot.restconsumer.restjavadsl;
 
 import org.apache.camel.CamelContext;
-import org.apache.camel.test.spring.CamelSpringBootRunner;
-import org.apache.camel.test.spring.UseAdviceWith;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.apache.camel.test.junit5.params.Test;
+import org.apache.camel.test.spring.junit5.CamelSpringBootTest;
+import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.client.TestRestTemplate;
@@ -20,13 +18,12 @@ import java.util.List;
 import java.util.Set;
 
 import static org.hamcrest.Matchers.*;
-import static org.junit.Assert.assertThat;
-import static org.junit.Assume.*;
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.junit.jupiter.api.Assumptions.*;
 import static org.springframework.web.util.UriComponentsBuilder.fromPath;
 
-@RunWith(CamelSpringBootRunner.class)
+@CamelSpringBootTest
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-@UseAdviceWith
 @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS)
 public class UserManagementIntegrationTest {
 
@@ -41,12 +38,12 @@ public class UserManagementIntegrationTest {
     @Autowired
     private UserService userService;
 
-    @Before
+    @BeforeEach
     public void setUp() throws Exception {
         // Set autoStartup to true on routes within the groups specified by INCLUDED_ROUTE_GROUPS
         // Note: You could similarly filter on routeDefinition.getId() for the route ID.
-        camelContext.getRouteDefinitions()
-                .forEach(routeDefinition -> routeDefinition.autoStartup(INCLUDED_ROUTE_GROUPS.contains(routeDefinition.getGroup())));
+        camelContext.getRoutes()
+                .forEach(routeDefinition -> routeDefinition.setAutoStartup(INCLUDED_ROUTE_GROUPS.contains(routeDefinition.getGroup())));
 
         // Start with empty user list (not restarting context between tests; per @DirtiesContext above)
         userService.getUsersById().clear();
@@ -57,7 +54,7 @@ public class UserManagementIntegrationTest {
 
     @Test
     public void testListUsers_ZeroUsers() {
-        assumeTrue("starting user map should be empty", userService.getUsersById().isEmpty());
+        assumeTrue(userService.getUsersById().isEmpty(), "starting user map should be empty");
 
         RequestEntity<Void> requestEntity = RequestEntity
                 .get(fromPath("/camel-rest/user").build().toUri())
@@ -75,7 +72,7 @@ public class UserManagementIntegrationTest {
         User testUser = new User(10, "test user");
         userService.createUser(testUser);
 
-        assumeFalse("starting user map should not be empty", userService.getUsersById().isEmpty());
+        assumeFalse(userService.getUsersById().isEmpty(), "starting user map should not be empty");
 
         RequestEntity<Void> requestEntity = RequestEntity
                 .get(fromPath("/camel-rest/user").build().toUri())
@@ -93,7 +90,7 @@ public class UserManagementIntegrationTest {
         User testUser = new User(10, "test user");
         userService.createUser(testUser);
 
-        assumeFalse("starting user map should not be empty", userService.getUsersById().isEmpty());
+        assumeFalse(userService.getUsersById().isEmpty(), "starting user map should not be empty");
 
         RequestEntity<Void> requestEntity = RequestEntity
                 .get(fromPath("/camel-rest/user/10").build().toUri())
@@ -108,7 +105,7 @@ public class UserManagementIntegrationTest {
 
     @Test
     public void testCreateUser_Success() {
-        assumeTrue("starting user map should be empty", userService.getUsersById().isEmpty());
+        assumeTrue(userService.getUsersById().isEmpty(), "starting user map should be empty");
 
         User testUser = new User(15, "create user");
         RequestEntity<User> requestEntity = RequestEntity
@@ -127,7 +124,7 @@ public class UserManagementIntegrationTest {
     public void testUpdateUser_Success() {
         userService.createUser(new User(10, "test user"));
 
-        assumeFalse("starting user map should not be empty", userService.getUsersById().isEmpty());
+        assumeFalse(userService.getUsersById().isEmpty(), "starting user map should not be empty");
 
         User updateUser = new User(10, "update user");
         RequestEntity<User> requestEntity = RequestEntity
@@ -146,7 +143,7 @@ public class UserManagementIntegrationTest {
     public void testDeleteUser_Success() {
         userService.createUser(new User(10, "test user"));
 
-        assumeFalse("starting user map should not be empty", userService.getUsersById().isEmpty());
+        assumeFalse(userService.getUsersById().isEmpty(), "starting user map should not be empty");
 
         RequestEntity<Void> requestEntity = RequestEntity
                 .delete(fromPath("/camel-rest/user/10").build().toUri())

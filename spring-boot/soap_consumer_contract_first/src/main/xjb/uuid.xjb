@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
 <jxb:bindings
-        xmlns:jxb="http://java.sun.com/xml/ns/jaxb"
+        xmlns:jxb="https://jakarta.ee/xml/ns/jaxb"
         xmlns:xs="http://www.w3.org/2001/XMLSchema"
         schemaLocation="../resources/xsd/uuid.xsd"
         node="//xs:schema[@targetNamespace='http://consulting.redhat.com/common/xsd/uuid.xsd']"
-        version="2.1">
+        version="3.0">
 
     <!-- Handle UUID types -->
     <jxb:bindings node="//xs:simpleType[@name='uuid-type']">

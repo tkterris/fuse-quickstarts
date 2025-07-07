@@ -1,13 +1,13 @@
 package com.redhat.consulting.fusequickstarts.springboot.soapconsumer.contractfirst;
 
 import com.redhat.consulting.jaxws.customerorderexample.model.*;
-import org.apache.camel.test.spring.CamelSpringBootRunner;
+
+import org.apache.camel.test.junit5.params.Test;
+import org.apache.camel.test.spring.junit5.CamelSpringBootTest;
 import org.apache.commons.lang3.time.DateUtils;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.web.server.LocalServerPort;
+import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.boot.webservices.client.WebServiceTemplateBuilder;
 import org.springframework.oxm.jaxb.Jaxb2Marshaller;
 import org.springframework.test.annotation.DirtiesContext;
@@ -20,9 +20,10 @@ import java.util.Date;
 import java.util.UUID;
 
 import static org.hamcrest.Matchers.*;
-import static org.junit.Assert.assertThat;
+import static org.hamcrest.MatcherAssert.assertThat;
 
-@RunWith(CamelSpringBootRunner.class)
+
+@CamelSpringBootTest
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
         properties = {"camel.springboot.java-routes-include-pattern=**/CustomerOrderExampleRoute"})
 @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS)
@@ -35,7 +36,7 @@ public class CustomerOrderExampleRouteIntegrationTest {
 
     private WebServiceTemplate webServiceTemplate;
 
-    @Before
+    @BeforeEach
     public void setUp() throws Exception {
         Jaxb2Marshaller marshaller = new Jaxb2Marshaller();
         marshaller.setContextPath(CUSTOMER_ORDER_FACTORY.getClass().getPackage().getName());

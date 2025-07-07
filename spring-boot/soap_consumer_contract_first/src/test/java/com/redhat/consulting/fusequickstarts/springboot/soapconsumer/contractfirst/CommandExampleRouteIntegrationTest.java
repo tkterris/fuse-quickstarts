@@ -2,17 +2,14 @@ package com.redhat.consulting.fusequickstarts.springboot.soapconsumer.contractfi
 
 import com.redhat.consulting.jaxws.commandexample.model.ExecuteNow;
 import com.redhat.consulting.jaxws.commandexample.model.ObjectFactory;
-import org.apache.camel.CamelContext;
 import org.apache.camel.EndpointInject;
 import org.apache.camel.component.mock.MockEndpoint;
-import org.apache.camel.test.spring.CamelSpringBootRunner;
-import org.apache.camel.test.spring.MockEndpoints;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.apache.camel.test.junit5.params.Test;
+import org.apache.camel.test.spring.junit5.CamelSpringBootTest;
+import org.apache.camel.test.spring.junit5.MockEndpoints;
+import org.junit.jupiter.api.BeforeEach;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.web.server.LocalServerPort;
+import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.boot.webservices.client.WebServiceTemplateBuilder;
 import org.springframework.oxm.jaxb.Jaxb2Marshaller;
 import org.springframework.test.annotation.DirtiesContext;
@@ -20,9 +17,10 @@ import org.springframework.web.util.UriComponentsBuilder;
 import org.springframework.ws.client.core.WebServiceTemplate;
 
 import static org.hamcrest.Matchers.nullValue;
-import static org.junit.Assert.assertThat;
+import static org.hamcrest.MatcherAssert.assertThat;
 
-@RunWith(CamelSpringBootRunner.class)
+
+@CamelSpringBootTest
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
         properties = {"camel.springboot.java-routes-include-pattern=**/CommandExampleRoute"})
 @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS)
@@ -31,14 +29,14 @@ public class CommandExampleRouteIntegrationTest {
 
     private static final ObjectFactory COMMAND_FACTORY = new ObjectFactory();
 
-    @EndpointInject(uri = "mock:stub:direct:execute-command-now")
+    @EndpointInject("mock:stub:direct:execute-command-now")
     MockEndpoint mockEndpoint;
 
     @LocalServerPort
     private int localServerPort;
     private WebServiceTemplate webServiceTemplate;
 
-    @Before
+    @BeforeEach
     public void setUp() throws Exception {
         Jaxb2Marshaller marshaller = new Jaxb2Marshaller();
         marshaller.setContextPath(COMMAND_FACTORY.getClass().getPackage().getName());
