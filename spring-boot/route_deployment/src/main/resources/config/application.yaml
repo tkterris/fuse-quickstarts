@@ -10,4 +10,4 @@ camel:
     main-run-controller: true
 
     # Default is classpath:camel/*.xml
-    xml-routes: classpath:camel-routes/*.xml
+    routes-include-pattern: classpath:camel-routes/*.xml

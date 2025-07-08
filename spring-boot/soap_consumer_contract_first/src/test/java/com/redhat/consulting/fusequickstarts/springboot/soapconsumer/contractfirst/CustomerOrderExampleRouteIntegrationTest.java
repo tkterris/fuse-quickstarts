@@ -2,10 +2,10 @@ package com.redhat.consulting.fusequickstarts.springboot.soapconsumer.contractfi
 
 import com.redhat.consulting.jaxws.customerorderexample.model.*;
 
-import org.apache.camel.test.junit5.params.Test;
 import org.apache.camel.test.spring.junit5.CamelSpringBootTest;
 import org.apache.commons.lang3.time.DateUtils;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.boot.webservices.client.WebServiceTemplateBuilder;

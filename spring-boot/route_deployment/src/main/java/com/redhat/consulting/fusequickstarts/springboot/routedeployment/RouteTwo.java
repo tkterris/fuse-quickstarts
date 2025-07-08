@@ -8,7 +8,7 @@ public class RouteTwo extends RouteBuilder {
     @Override
     public void configure() {
         //@formatter:off
-        from("timer:routeTwoTimer")
+        from("timer:routeTwoTimer?includeMetadata=true")
             .routeId("routeTwo")
             .routeGroup("javaRouteBuilderRoutes")
             .routeProperty("fixedRate", "true")

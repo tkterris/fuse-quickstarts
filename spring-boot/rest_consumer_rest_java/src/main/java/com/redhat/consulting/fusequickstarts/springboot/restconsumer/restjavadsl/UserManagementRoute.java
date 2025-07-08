@@ -19,19 +19,19 @@ public class UserManagementRoute extends RouteBuilder {
                 .to("direct:listUsers")
             .get("/{id}")
                 .produces(MediaType.APPLICATION_JSON_VALUE)
-                .to("direct:getUserManagement")
+                .to("direct:getUser")
             .post()
                 .consumes(MediaType.APPLICATION_JSON_VALUE)
                 .produces(MediaType.APPLICATION_JSON_VALUE)
                 .type(User.class)
-                .to("direct:postUserManagement")
+                .to("direct:createUser")
             .put()
                 .consumes(MediaType.APPLICATION_JSON_VALUE)
                 .type(User.class)
                 .produces(MediaType.APPLICATION_JSON_VALUE)
-                .to("direct:putUserManagement")
+                .to("direct:updateUser")
             .delete("/{id}")
-            	.to("direct:deleteUserManagement");
+            	.to("direct:deleteUser");
         
         from("direct:listUsers")
 	        .routeId("listUsers")
@@ -39,7 +39,7 @@ public class UserManagementRoute extends RouteBuilder {
 	        .log("GET /user/ request received!")
 	        .bean("userService", "getUsers");
         
-        from("direct:getUserManagement")
+        from("direct:getUser")
 	        .routeId("getUser")
 	        .routeGroup("userManagement")
 	        .log("GET /user/${header.id} request received!")
@@ -47,7 +47,7 @@ public class UserManagementRoute extends RouteBuilder {
 	            .simple("${header.id}")
 	        .bean("userService", "getUser");
         
-        from("direct:postUserManagement")
+        from("direct:createUser")
 	        .routeId("createUser")
 	        .routeGroup("userManagement")
 	        .log("POST /user/ request received!")
@@ -55,13 +55,13 @@ public class UserManagementRoute extends RouteBuilder {
 	        .setHeader(Exchange.HTTP_RESPONSE_CODE)
 	            .constant(HttpStatus.CREATED.value());
         
-        from("direct:putUserManagement")
+        from("direct:updateUser")
 	        .routeId("updateUser")
 	        .routeGroup("userManagement")
 	        .log("PUT /user/ request received!")
 	        .bean("userService", "updateUser");
         
-        from("direct:deleteUserManagement")
+        from("direct:deleteUser")
 	        .routeId("deleteUser")
 	        .routeGroup("userManagement")
 	        .log("DELETE /user/${header.id} request received!")

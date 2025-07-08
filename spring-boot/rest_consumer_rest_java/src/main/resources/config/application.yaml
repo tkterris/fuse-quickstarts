@@ -4,11 +4,10 @@ logging:
 camel:
   springboot:
     name: REST Consumer (REST Java DSL)
-  component:
-    servlet:
-      mapping:
-        # Set context root for camel servlet (default is /camel/*)
-        context-path: /camel-rest/*
+  servlet:
+    mapping:
+      # Set context root for camel servlet (default is /camel/*)
+      context-path: /camel-rest/*
 
 server:
   port: 8080

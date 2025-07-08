@@ -1,0 +1,36 @@
+<routes xmlns="http://camel.apache.org/schema/spring">
+    <route id="listUsers" group="userManagement">
+        <from uri="direct:listUsers"/>
+        <log message="GET /user/ request received!"/>
+        <bean ref="userService" method="getUsers"/>
+    </route>
+    <route id="getUser" group="userManagement">
+        <from uri="direct:getUser"/>
+        <log message="GET /user/${header.id} request received!"/>
+        <transform>
+            <simple>${header.id}</simple>
+        </transform>
+        <bean ref="userService" method="getUser"/>
+    </route>
+    <route id="createUser" group="userManagement">
+        <from uri="direct:createUser"/>
+        <log message="POST /user/ request received!"/>
+        <bean ref="userService" method="createUser"/>
+        <setHeader name="CamelHttpResponseCode">
+            <constant>201</constant>
+        </setHeader>
+    </route>
+    <route id="updateUser" group="userManagement">
+        <from uri="direct:updateUser"/>
+        <log message="PUT /user/ request received!"/>
+        <bean ref="userService" method="updateUser"/>
+    </route>
+    <route id="deleteUser" group="userManagement">
+        <from uri="direct:deleteUser"/>
+        <log message="DELETE /user/${header.id} request received!"/>
+        <transform>
+            <simple>${header.id}</simple>
+        </transform>
+        <bean ref="userService" method="deleteUser"/>
+    </route>
+</routes>

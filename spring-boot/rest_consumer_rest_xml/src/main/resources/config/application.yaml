@@ -5,12 +5,11 @@ camel:
   springboot:
     name: REST Consumer (REST XML)
     # Leaving this xml-rests as the default value, but including for visibility
-    xml-rests: classpath:camel-rest/*.xml
-  component:
-    servlet:
-      mapping:
-        # Set context root for camel servlet (default is /camel/*)
-        context-path: /camel-rest/*
+    routes-include-pattern: classpath:camel-rest/*.xml,classpath:camel-routes/*.xml
+  servlet:
+    mapping:
+      # Set context root for camel servlet (default is /camel/*)
+      context-path: /camel-rest/*
 
 server:
   port: 8080
