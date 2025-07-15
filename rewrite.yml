@@ -1,0 +1,85 @@
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: com.redhat.camel.migration.Camel2xTo4x
+displayName: Initial Camel 2.x to 4.x migration recipe
+description: Recipes to migrate application to Camel 4.x based on MTA rules.
+recipeList:
+
+  # Camel dependencies
+  - org.openrewrite.maven.ChangeManagedDependencyGroupIdAndArtifactId:
+      oldGroupId: org.jboss.redhat-fuse
+      oldArtifactId: fuse-springboot-bom
+      newGroupId: com.redhat.camel.springboot.platform
+      newArtifactId: camel-spring-boot-bom
+      newVersion: latest.release
+      versionPattern: "(?:[.-](?:fuse|rhbac)?)?[.-]redhat[.-]\\d+"
+  - org.openrewrite.maven.UpgradePluginVersion:
+      groupId: org.apache.cxf
+      artifactId: cxf-codegen-plugin
+      newVersion: latest.release
+      versionPattern: "(?:[.-](?:fuse|rhbac)?)?[.-]redhat[.-]\\d+"
+  - org.openrewrite.maven.ChangeDependencyGroupIdAndArtifactId:
+      oldGroupId: org.apache.camel
+      oldArtifactId: camel-spring-boot-starter
+      newGroupId: org.apache.camel.springboot
+  - org.openrewrite.maven.ChangeDependencyGroupIdAndArtifactId:
+      oldGroupId: org.apache.camel
+      oldArtifactId: camel-jackson-starter
+      newGroupId: org.apache.camel.springboot
+  - org.openrewrite.maven.ChangeDependencyGroupIdAndArtifactId:
+      oldGroupId: org.apache.camel
+      oldArtifactId: camel-servlet-starter
+      newGroupId: org.apache.camel.springboot
+  - org.openrewrite.maven.ChangeDependencyGroupIdAndArtifactId:
+      oldGroupId: org.apache.camel
+      oldArtifactId: camel-soap-starter
+      newGroupId: org.apache.camel.springboot
+  - org.openrewrite.maven.ChangeDependencyGroupIdAndArtifactId:
+      oldGroupId: org.apache.camel
+      oldArtifactId: camel-cxf-starter
+      newGroupId: org.apache.camel.springboot
+      newArtifactId: camel-cxf-soap-starter
+  - org.openrewrite.maven.ChangeDependencyGroupIdAndArtifactId:
+      oldGroupId: org.apache.camel
+      oldArtifactId: camel-test-spring
+      newArtifactId: camel-test-spring-junit5
+  - org.openrewrite.maven.RemoveDependency:
+      groupId: org.apache.cxf.xjc-utils
+      artifactId: cxf-xjc-runtime
+
+  # Camel API changes
+  - org.openrewrite.java.ChangeMethodName:
+      methodPattern: org.apache.camel.CamelContext getRouteDefinitions()
+      newMethodName: getRoutes
+  - org.openrewrite.java.ChangeMethodName:
+      methodPattern: org.apache.camel.CamelContext getRouteDefinition(java.lang.String)
+      newMethodName: getRoute
+  - org.openrewrite.java.ChangeMethodName:
+      methodPattern: org.apache.camel.model.RouteDefinition autoStartup(*)
+      newMethodName: setAutoStartup
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.apache.camel.test.spring.CamelSpringBootRunner
+      newFullyQualifiedTypeName: org.apache.camel.test.spring.junit5.CamelSpringBootTest
+  # TODO: Write a specific recipe to replace only `@RunWith(CamelSpringBootRunner.class)`.
+  - org.openrewrite.java.ReplaceAnnotation:
+      annotationPatternToReplace: "@org.junit.runner.RunWith"
+      annotationTemplateToInsert: "@org.apache.camel.test.spring.junit5.CamelSpringBootTest"
+  - org.openrewrite.java.ChangePackage:
+      oldPackageName: org.apache.camel.test.spring
+      newPackageName: org.apache.camel.test.spring.junit5
+  - org.openrewrite.java.ChangePackage:
+      oldPackageName: org.apache.camel.test.spring.junit
+      newPackageName: org.apache.camel.test.spring.junit5
+
+  - org.openrewrite.java.ChangeAnnotationAttributeName:
+      annotationType: org.apache.camel.EndpointInject
+      oldAttributeName: uri
+      newAttributeName: value
+  - org.openrewrite.java.spring.ChangeSpringPropertyKey:
+      oldPropertyKey: camel.component.servlet.mapping.context-path
+      newPropertyKey: camel.servlet.mapping.context-path
+
+  # Spring and Camel recipes from the community
+  - org.openrewrite.java.spring.boot3.UpgradeSpringBoot_3_4
+  - org.apache.camel.upgrade.UpdateCamelSpringBootPropertiesAndYamlKeys
+  - org.apache.camel.upgrade.camel410.CamelSpringBootMigrationRecipe

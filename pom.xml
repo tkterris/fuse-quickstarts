@@ -16,4 +16,36 @@
 		<module>spring-boot</module>
 	</modules>
 
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.openrewrite.maven</groupId>
+                <artifactId>rewrite-maven-plugin</artifactId>
+                <version>6.13.0</version>
+                <configuration>
+                    <exportDatatables>true</exportDatatables>
+                    <activeRecipes>
+                        <recipe>com.redhat.camel.migration.Camel2xTo4x</recipe>
+                    </activeRecipes>
+                </configuration>
+                <dependencies>
+                    <dependency>
+                        <groupId>org.openrewrite.recipe</groupId>
+                        <artifactId>rewrite-spring</artifactId>
+                        <version>6.10.0</version>
+                    </dependency>
+                    <dependency>
+                        <groupId>io.moderne.recipe</groupId>
+                        <artifactId>rewrite-spring</artifactId>
+                        <version>0.9.0</version>
+                    </dependency>
+                    <dependency>
+                        <groupId>org.apache.camel.upgrade</groupId>
+                        <artifactId>camel-spring-boot-upgrade-recipes</artifactId>
+                        <version>4.10.3.redhat-00030</version>
+                    </dependency>
+                </dependencies>
+            </plugin>
+        </plugins>
+    </build>
 </project>
