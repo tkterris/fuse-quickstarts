@@ -36,6 +36,10 @@ recipeList:
       newGroupId: org.apache.camel.springboot
   - org.openrewrite.maven.ChangeDependencyGroupIdAndArtifactId:
       oldGroupId: org.apache.camel
+      oldArtifactId: camel-jaxb-starter
+      newGroupId: org.apache.camel.springboot
+  - org.openrewrite.maven.ChangeDependencyGroupIdAndArtifactId:
+      oldGroupId: org.apache.camel
       oldArtifactId: camel-cxf-starter
       newGroupId: org.apache.camel.springboot
       newArtifactId: camel-cxf-soap-starter
